@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ya se cargan desde index.html ── */
+
+/* ─────────────────────────────────────────────────────
+   CSS CUSTOM PROPERTIES
+   ───────────────────────────────────────────────────── */
+:root {
+  --color-ivory:      #faf8f5;
+  --color-charcoal:   #2a2420;
+  --color-champagne:  #d4b896;
+  --color-champagne-light: #f0e4d7;
+  --color-champagne-dark:  #b8956a;
+}
+
+/* ─────────────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: 'Jost', sans-serif;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ─────────────────────────────────────────────────────
+   SCROLL REVEAL
+   ───────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────────────
+   UTILIDADES TIPOGRÁFICAS
+   ───────────────────────────────────────────────────── */
+.font-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* ─────────────────────────────────────────────────────
+   SHIMMER (texto hero)
+   ───────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #b8956a, #f0e4d7, #d4b896, #b8956a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─────────────────────────────────────────────────────
+   WHATSAPP FLOAT — pulse ring
+   (La animación Tailwind pulse-ring está en tailwind.config)
+   ───────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-pulse-ring {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+}
+
+/* ─────────────────────────────────────────────────────
+   SCROLLBAR — minimalista
+   ───────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--color-ivory); }
+::-webkit-scrollbar-thumb  { background: var(--color-champagne); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-champagne-dark); }
+
+/* ─────────────────────────────────────────────────────
+   FOCUS VISIBLE — accesibilidad
+   ───────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-champagne-dark);
+  outline-offset: 3px;
+}
